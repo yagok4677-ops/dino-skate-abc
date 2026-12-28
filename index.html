@@ -108,7 +108,7 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 #missao .row{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 @media(orientation:landscape){#mis{position:absolute;top:calc(18px + var(--st));left:calc(4vw + 190px);width:min(46vw,460px);margin:0}}
 @media(orientation:landscape) and (max-height:480px){#missao{gap:6px}#missao h2{font-size:30px}#premio{font-size:50px}#missao p{font-size:16px}#missao .b{font-size:16px}}
-#home .acts{grid-template-columns:1fr 1fr 1fr!important;gap:12px!important}#home .acts .b:not(.go){font-size:clamp(13px,3.9vmin,22px)}
+#home .acts{grid-template-columns:repeat(6,1fr)!important;gap:12px 10px!important}#home .acts .b{grid-column:span 2}#home .acts .m{grid-column:span 3}#home .acts .go{grid-column:1/-1}.vd{background:#35b84b;color:#fff}#home .acts .b:not(.go){font-size:clamp(13px,3.9vmin,22px)}
 .falta{background:#d9cfe0!important;color:#5b4668!important}
 #silabas{background:#ff8a1c;overflow:auto}#silabas h2{font:400 clamp(24px,7vmin,44px)/1 Bungee,sans-serif;margin:0;flex:1}
 #fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1000px;margin:22px auto}
@@ -121,6 +121,19 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 .vol span{grid-column:1/-1;font-size:22px}.vol .rd{font-size:36px;line-height:1}.vol div{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;height:36px}
 .vol i{border-radius:6px;background:#e9d9ee}.vol i.on{background:var(--pink)}
 @media(orientation:landscape) and (max-height:480px){#som .in{max-width:none;margin-top:12px;gap:12px}#vols{grid-template-columns:repeat(3,1fr)}.vol{grid-template-columns:44px 1fr 44px;padding:8px;gap:8px}.vol .rd{width:44px;height:44px}.vol div{gap:2px}}
+@media(orientation:landscape) and (max-height:480px){#home .acts .b{grid-column:span 2!important;font-size:14px!important;padding:.4em .3em}#home .acts .go{font-size:16px!important}}
+/* qual e a letra / continhas */
+#quiz{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:calc(27vh + var(--sb))}#quiz .top{width:100%}
+#qp{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}#qp i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--white)}#qp .on{background:#35b84b}#qp .mais{background:#ff8a1c}
+#qq{background:var(--white);border:4px solid var(--ink);border-radius:24px;padding:12px 18px;width:min(100%,560px);text-align:center;font-size:clamp(24px,7vmin,40px);line-height:1.15}
+#qq .n{display:block;font:400 clamp(44px,14vmin,84px)/1.05 Bungee,sans-serif;white-space:nowrap}#qq .n u{text-decoration:none;color:var(--pink)}
+.gr{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}.gr span{display:flex;flex-wrap:wrap;justify-content:center;width:44%;font-size:clamp(20px,5.6vmin,32px);line-height:1.2}.gr i{font-style:normal;width:20%;text-align:center}.gr span.p i{width:auto;padding:0 .08em}
+#qo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,28px);width:100%;max-width:620px}
+#qo button{flex:1;max-width:170px;aspect-ratio:1/1.1;max-height:100%;border:5px solid var(--ink);border-radius:26px;background:var(--cyan);font-size:clamp(54px,18vmin,104px);line-height:1;display:grid;place-items:center;color:var(--white);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;box-shadow:0 8px 0 var(--ink);animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+#qo button:nth-child(2){background:var(--pink);animation-delay:.1s}#qo button:nth-child(3){background:#ff8a1c;animation-delay:.2s}
+#qo .no{animation:no .5s;opacity:.4}#qo .tip{animation:tipq .5s infinite alternate}@keyframes tipq{to{transform:scale(1.1)}}#qo .sim{background:#35b84b!important;animation:tipq .3s 4 alternate}
+#qo{order:2}#qr{order:1;min-height:1.2em;font-size:clamp(18px,5vmin,28px);line-height:1.2;text-align:center}
+@media(orientation:landscape) and (max-height:480px){#quiz{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:8px 18px;padding-bottom:calc(58px + var(--sb))}#quiz .top,#qr{grid-column:1/-1}#qo,#qr{order:0}#qq{padding:8px;align-self:center}#qq .n{font-size:40px}.gr{margin-top:2px}.gr span{font-size:18px}#qo button{font-size:56px;aspect-ratio:auto;height:min(100%,130px)}#qr{font-size:17px}}
 /* cofrinho */
 #cof{position:fixed;z-index:5;left:max(18px,4vw);bottom:calc(16px + var(--sb));display:flex;align-items:center;gap:8px;height:52px;padding:0 16px 0 6px;border-radius:26px;border:4px solid var(--ink);background:var(--white);font-size:22px;font-variant-numeric:tabular-nums}
 #cof i,.coin{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);background:#ffd736;display:grid;place-items:center;font:700 17px/1 Fredoka,sans-serif;box-shadow:inset -3px -3px 0 #e39a00}
@@ -148,7 +161,7 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
   <div class="top"><span></span><button class="rd" id="cfg" aria-label="Ajustar o volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM19 8v8M15 12h8"/></svg></button><button class="rd" id="mus" aria-label="Ligar ou desligar a música"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button></div>
   <button id="mis"><span id="mist"></span><div><i id="misb"></i></div><span id="metat"></span><div class="mt"><i id="metab"></i></div></button>
   <h1>Dino<br>Skate<br>ABC</h1>
-  <div class="acts"><button class="b go" id="play">Jogar</button><button class="b cy" id="chal">Desafio</button><button class="b" id="alb">Letras</button><button class="b" id="sil">Sílabas</button></div>
+  <div class="acts"><button class="b go" id="play">Jogar</button><button class="b cy m" id="ql">Qual é a letra?</button><button class="b vd m" id="qc">Continhas</button><button class="b" id="chal">Desafio</button><button class="b" id="alb">Letras</button><button class="b" id="sil">Sílabas</button></div>
 </section>
 
 <section id="meet" hidden>
@@ -167,6 +180,11 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 <section id="run" hidden>
   <div class="top"><button class="rd home" aria-label="Início"></button><button id="ask"></button><button class="rd say" aria-label="Ouvir de novo"></button></div>
   <div id="pts"></div><div id="discs"></div><div id="trick" aria-live="polite"></div>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top"><button class="rd home" aria-label="Início"></button><div id="qp"></div><button class="rd say" aria-label="Ouvir de novo"></button></div>
+  <button id="qq"></button><div id="qo"></div><div id="qr" role="status"></div>
 </section>
 
 <section id="win" hidden>
@@ -243,8 +261,14 @@ const eS=l=>l[0].length>1,tipo=l=>eS(l)?'sílaba':'letra';
 // jeito de cada figura se mexer
 const MEXE={voa:'Abelha Helicóptero Pipa Fada Nuvem Xodó',sobe:'Foguete',nada:'Navio Tubarão Pato Moto Bicicleta Jiboia Jacaré',pula:'Bola Sapo Macaco Coelho Gato Zebra Dinossauro Futebol Gorila Cavalo Jegue Vaca Rato Bebê',gira:'Dado Ovo Kiwi Tomate Waffle Novelo Neve',ioio:'Ioiô'};
 const mexe=w=>Object.keys(MEXE).find(k=>MEXE[k].split(' ').includes(w))||(w.length%2?'balanca':'cresce');
-const FORCA=['Miguel, tu é diferenciado!','Miguel, tu é inteligente!','Miguel, tu vai ficar super inteligente!','Miguel, tu vai aprender o alfabeto todinho!'],
-  BOA=['Yes! Isso, Miguel! Tu é muito bom!','Isso, Miguel! Tu é fera!','Isso, Miguel! Tu é demais!','Isso, Miguel! Tu é corajoso, forte e capaz!','Isso, Miguel! Não para, tu consegue! Tu é inteligente!','Miguel, tu é bom!','Miguel, tu consegue!'];
+const FORCA=['Miguel, tu é diferenciado!','Miguel, tu é inteligente!','Miguel, tu vai ficar super inteligente!','Miguel, tu vai aprender o alfabeto todinho!','Miguel, tu está ficando craque!','Quem estuda vai longe, Miguel!','Miguel, tu é um campeão!','Estou orgulhoso de ti, Miguel!','Miguel, tu nasceu para vencer!'],
+  BOA=['Yes! Isso, Miguel! Tu é muito bom!','Isso, Miguel! Tu é fera!','Isso, Miguel! Tu é demais!','Isso, Miguel! Tu é corajoso, forte e capaz!','Isso, Miguel! Não para, tu consegue! Tu é inteligente!','Miguel, tu é bom!','Miguel, tu consegue!','Mandou bem, Miguel!','Arrasou, campeão!','Show de bola, Miguel!','Tu está voando, Miguel!','Boa, garoto! Cada dia tu fica melhor!','Uau! Que cabeça boa, Miguel!','É isso aí, guerreiro!','O Dino está feliz demais contigo!','Acertou em cheio, Miguel!','O papai vai ficar orgulhoso de ti!'],
+  CALMA=['Quase, Miguel! Tenta de novo!','Não desiste, campeão! Olha com calma!','Errar faz parte! Vamos de novo!','Calma, Miguel! Tu consegue!'],
+  LOGO=['Bora para a próxima!','Vamos para outra!','Mais uma, Miguel!','Presta atenção nessa!'];
+// continhas: numeros por extenso, para a voz
+const NUM='zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove vinte'.split(' ');
+const conta=(a,b)=>`Quanto é ${NUM[a]} mais ${NUM[b]}?`,soma=(a,b)=>`${NUM[a]} mais ${NUM[b]} é igual a ${NUM[a+b]}!`;
+const qualL=l=>`Miguel, qual é a letra ${l[1]}?`,issoL=l=>`Isso, Miguel! Essa é a letra ${l[1]}!`;
 // meta: juntar o dinheiro do jogo que ele quer (valor em centavos). Conta tudo que ele ja ganhou, mesmo o que ja foi pago
 const META={n:'Minecraft',v:1090},MINE=['Miguel, estamos chegando perto do valor para comprar o Minecraft!','Bora aprender! Cada letra te deixa mais perto do Minecraft!','Você aprende, ganha dinheiro e compra as suas coisas!','Continua assim, Miguel! O Minecraft vai ser seu!'],
   PERTO='Falta pouquinho, Miguel! O Minecraft já está quase na mão!',BATEU='Miguel, tu conseguiu! Já tem o dinheiro do Minecraft! Chama o papai ou a mamãe!';
@@ -323,7 +347,7 @@ async function prontoVoz(id){await livreMic;if(id!==sayId)return;const troca=nav
   if(ac&&ac.state!=='running')await Promise.race([ac.resume().catch(()=>{}),espera(500)]);if(troca)await espera(180)}
 // gravacoes: voz/mapa.json liga cada frase ao seu arquivo; sem gravacao, fala a voz do aparelho
 let VOZ={},fonte=null;const buf={};
-const mapa=fetch('voz/mapa.json?h1').then(q=>q.ok?q.json():{}).then(m=>{VOZ=m;$('novoz').hidden=true}).catch(()=>{});
+const mapa=fetch('voz/mapa.json?k1').then(q=>q.ok?q.json():{}).then(m=>{VOZ=m;$('novoz').hidden=true}).catch(()=>{});
 const pega=t=>buf[t]||=fetch('voz/'+VOZ[t]).then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(b=>new Promise((o,e)=>ac.decodeAudioData(b,o,e))).catch(e=>{delete buf[t];throw e});
 async function say(t){const id=++sayId;await mapa;await prontoVoz(id);for(const p of[].concat(t)){if(id!==sayId)return false;
     if(!(VOZ[p]&&ac&&await gravada(p,id))&&id===sayId)await fala1(p,id)}
@@ -431,12 +455,16 @@ function show(m){mode=m;seq++;hush();mute();cala();$('pg').hidden=true;jump=null
 const nextL=()=>{const i=L.slice(0,NL).findIndex(l=>!dia().l.includes(l[0]));return i<0?Math.floor(Math.random()*26):i};
 let li=0;
 // falar a letra: o jogo so anda quando o microfone reconhece a letra (ou a palavra dela)
-const OUV={A:'a ah ha',B:'b be bem bebe',C:'c ce se ser sei cem',D:'d de deu dei',E:'e eh he',F:'f efe fe efi',G:'g ge je gi gue je',H:'h aga agar',I:'i ih hi',J:'j jota ji',K:'k ca ka car',L:'l ele eli le',M:'m eme em me',N:'n ene en ne',O:'o oh ho',P:'p pe',Q:'q que ke',R:'r erre re er',S:'s esse si',T:'t te ter tem',U:'u uh hu',V:'v ve ver vez',W:'w dablio dabliu dabio',X:'x xis chis',Y:'y ipsilon ipsilo ipslon',Z:'z ze'};
+const OUV={A:'a ah ha',B:'b be bem bebe',C:'c ce se ser sei cem',D:'d de deu dei',E:'e eh he',F:'f efe fe efi',G:'g ge je gi gue je',H:'h aga agar',I:'i ih hi',J:'j jota ji',K:'k ca ka car',L:'l ele eli le',M:'m eme em me',N:'n ene en ne',O:'o oh ho',P:'p pe',Q:'q que ke',R:'r rr erre erra erri ere eri re er her herr hr ele eli',S:'s esse si',T:'t tt te ter tem ti tea the tei th ta',U:'u uh hu',V:'v ve ver vez',W:'w dablio dabliu dabio',X:'x xis chis',Y:'y ipsilon ipsilo ipslon',Z:'z ze'};
 const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').trim().split(/\s+/).filter(Boolean);
 function ouve(l){if(!eS(l))return OUV[l[0]].split(' ');const b=l[0].toLowerCase(),o=[b,b+'r',b+'h',b+'m',b+'i'],T={ca:'ka cah',co:'ko cor',ja:'gia ha',je:'ge',ji:'gi',xa:'cha',xe:'che',xi:'chi',xo:'cho show',sa:'ca',se:'ce',si:'ci',ra:'ha',ro:'ho',ru:'hu',ri:'hi',fe:'fé',bo:'boa'}[b];return T?[...o,...T.split(' ')]:o}
-function certo(t,l){let w=plain(t);const ok=ouve(l),W=x=>plain(x[2]).join('');
+// quantas letras mudam de uma palavra para outra: crianca fala "tubalao", o microfone escreve "lobo" no lugar de "robo"
+function dif(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]}
+function certo(t,l){let w=plain(t);const ok=ouve(l),W=x=>plain(x[2]).join(''),eu=W(l);
   for(const k of['letra','silaba'])if(w.includes(k))w=w.slice(w.indexOf(k)+1);if(w.length>2&&/^d[eoia]$/.test(w[1]))w.splice(1,1); // "b de bola" vira "b bola"
-  if(w.includes(W(l))||w.join('')===W(l))return true;if(w.some(x=>L.some(o=>W(o)===x)))return false; // falou a palavra de outra
+  if(w.includes(eu)||w.join('')===eu||w.slice(1).join('')===eu)return true;
+  const outras=(eS(l)?L:L.slice(0,NL)).filter(x=>W(x)!==eu).map(W);if(w.some(x=>outras.includes(x)))return false; // falou a palavra de outra
+  if(eu.length>3&&w.some(x=>dif(x,eu)<=(eu.length>6?2:1)))return true;
   return w.length>0&&w.length<=4&&(ok.includes(w[0])||ok.some(o=>o.length>2&&o===w.join('')))}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const frase=l=>`${l[1]} de ${l[2]}`;
@@ -518,7 +546,7 @@ function grab(b){if(!cur||cur.busy||b.classList.contains('no'))return;const l=L[
 $('discs').onclick=e=>{const b=e.target.closest('.disc');if(b)grab(b)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase();if(!/^[A-Z]$/.test(k))return;if(mode==='run'){const b=document.querySelector(`.disc[data-l="${k}"]`);if(b)grab(b)}});
 
-function win(){const ch=cur.chal,b=S.done.length,l=L[li],m=dia(),fr=um(S.done.length>=NL?FORCA.slice(0,3):FORCA);if(!ch&&eS(l)){fimSil(fr);return}
+function win(){const ch=cur.chal,b=S.done.length,l=L[li],m=dia(),fr=um(S.done.length>=NL?FORCA.filter(x=>!x.includes('alfabeto')):FORCA);if(!ch&&eS(l)){fimSil(fr);return}
   if(!ch&&!m.l.includes(l[0])){m.l.push(l[0]);save()}
   const acabou=!m.fim&&m.l.length>=26;if(acabou)m.fim=true;if(!ch&&!S.done.includes(l[0])){S.done.push(l[0]);save()}
   if(acabou){save();sync();missao();return}
@@ -530,6 +558,36 @@ function win(){const ch=cur.chal,b=S.done.length,l=L[li],m=dia(),fr=um(S.done.le
   $('next').textContent=ch?'De novo!':'Próxima!';cur.wasChal=ch;
   for(let i=0;i<4;i++)setTimeout(()=>mode==='win'&&burst(W*(.2+Math.random()*.6),H*.35,26),i*350);
   say([fr,...(ch?[]:[`Você ganhou a letra ${l[1]}!`]),...(g?[`E o Dino ganhou: ${g[1]}!`]:[]),...(mt[1]?[mt[1]]:[])])}
+// jogos de tocar na resposta: "qual e a letra?" e continhas. So vale dinheiro quando acerta de primeira
+const FASE=[5,10,20],FRU=['🍎','⚽','🍕','🦖','⭐','🍌','🚗','🍓'];let Q=null;
+function saco(k,todos){let b=S[k]||[];b=b.filter(x=>todos.includes(x));if(!b.length)b=shuf([...todos]);const x=b.pop();S[k]=b;save();return x} // passa por todas antes de repetir
+function quiz(t){show('quiz');Q={t,n:0,r:[]};prepara([...BOA,...CALMA,...LOGO]);pergunta()}
+function pergunta(){Q.miss=0;Q.busy=false;let o;
+  if(Q.t==='letra'){const i=saco('ql',L.slice(0,NL).map((_,i)=>i)),l=L[i],par=(SIM[l[0]]||'');Q.l=l;Q.c=l[0];
+    o=shuf(L.slice(0,NL).map(x=>x[0]).filter(x=>x!==l[0]&&!(Q.n<5&&par.includes(x)))).slice(0,2);$('qq').textContent='Qual é a letra?';Q.p=qualL(l);Q.ok=issoL(l);
+    prepara([Q.p,Q.ok,...o.map(x=>`Essa é a letra ${L.find(q=>q[0]===x)[1]}.`)])}
+  else{const m=FASE[S.fase||0],t=[];for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)if(a+b<=m&&a+b>(m===20?6:0))t.push(a*100+b);const x=saco('qc'+m,t);Q.a=Math.floor(x/100);Q.b=x%100;Q.c=Q.a+Q.b;
+    o=shuf([-3,-2,-1,1,2,3].map(d=>Q.c+d).filter(v=>v>0)).slice(0,2);const f=um(FRU),gr=n=>`<span${n<5?' class="p"':''}>${`<i>${f}</i>`.repeat(n)}</span>`;
+    $('qq').innerHTML=`<span class="n">${Q.a} + ${Q.b} = <u>?</u></span><span class="gr">${gr(Q.a)}+${gr(Q.b)}</span>`;Q.p=conta(Q.a,Q.b);Q.ok=soma(Q.a,Q.b);
+    prepara([Q.p,Q.ok,...o.map(x=>`Esse é o número ${NUM[x]}.`)])}
+  $('qq').setAttribute('aria-label','Ouvir a pergunta de novo');$('qr').textContent='';
+  $('qp').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<Q.n?(Q.r[i]?'on':'mais'):''}"></i>`).join('');
+  $('qo').innerHTML=shuf([Q.c,...o]).map(x=>`<button data-v="${x}">${x}</button>`).join('');
+  say([...(Q.n?[um(LOGO)]:[]),Q.p])}
+function responde(b){if(!Q||Q.busy||b.classList.contains('no'))return;const v=b.dataset.v,id=seq;
+  if(v!==String(Q.c)){Q.miss++;b.classList.add('no');fx.no();if(Q.miss>1)$('qo').querySelector(`[data-v="${Q.c}"]`).classList.add('tip');const f=um(CALMA);$('qr').textContent=f;
+    say([Q.t==='letra'?`Essa é a letra ${L.find(q=>q[0]===v)[1]}.`:`Esse é o número ${NUM[v]}.`,f,Q.p]);return}
+  Q.busy=true;hush();for(const x of $('qo').children){x.classList.remove('tip');if(x!==b)x.style.visibility='hidden'}
+  const c=b.getBoundingClientRect(),x=c.left+c.width/2,y=c.top+c.height/2,boa=um(BOA),pr=!Q.miss;fx.jump();
+  jump={t:0,x,y,k:Q.n,f(){b.classList.add('sim');burst(x,y,46);fx.ok();if(pr)earn(x,y)}};
+  if(Q.t!=='letra')$('qq').querySelector('u').textContent=Q.c;$('qr').textContent=boa;Q.r[Q.n]=pr;$('qp').children[Q.n].className=pr?'on':'mais';
+  say([Q.ok,boa]).then(()=>{if(id!==seq)return;Q.n++;Q.n<10?pergunta():fimQuiz()})}
+function fimQuiz(){const q=Q,n=q.r.filter(Boolean).length,f=S.fase||0,sobe=q.t!=='letra'&&n>=8&&f<2;if(sobe){S.fase=f+1;save()}
+  const fr=um(FORCA.filter(x=>!x.includes('alfabeto'))),mt=meta();cur={quiz:q.t};show('win');fx.win();$('wt').textContent=`${n} de 10!`;
+  $('gift').innerHTML='<b></b><br><span></span><br><b class="mv"></b>';$('gift').children[0].textContent=fr;$('gift').children[2].textContent=sobe?`Passou de fase! Agora contas até ${FASE[f+1]}!`:`Ganhou ${real(n)} nesta rodada!`;$('gift').children[4].textContent=mt[0];
+  $('next').textContent='De novo!';for(let i=0;i<4;i++)setTimeout(()=>mode==='win'&&burst(W*(.2+Math.random()*.6),H*.35,26),i*350);
+  say([fr,...(sobe?['Passou de fase, Miguel! Agora as contas ficam maiores!']:[]),...(mt[1]?[mt[1]]:[])])}
+$('qo').onclick=e=>{const b=e.target.closest('button');if(b)responde(b)};$('qq').onclick=()=>Q&&!Q.busy&&say(Q.p);$('ql').onclick=()=>quiz('letra');$('qc').onclick=()=>quiz('conta');
 // silabas: abre quando ele ja fez as 26 letras (ou um adulto libera)
 let fila=[],fa='';const abriu=()=>S.done.length>=NL||S.livreSil;
 function silabas(){show('silabas');const k=S.sil||[];$('fams').innerHTML=FAM.map(f=>`<button data-f="${f}" class="${k.includes(f)?'ok':''}"><b>${f}</b>${fam(f).map(i=>L[i][0]).join(' ')}</button>`).join('')}
@@ -556,10 +614,10 @@ $('big').onclick=()=>talking&&teach();$('mic').onclick=()=>{if($('mic').classLis
 let pgate=0,aoAbrir=null;function portao(t,cb){aoAbrir=cb;$('pt').textContent=t;const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);pgate=a*b;$('pq').textContent=`Quanto é ${a} × ${b}?`;$('pr').value='';$('pe').textContent='';$('pg').hidden=false}
 $('dad').onclick=()=>{mute();hush();portao('Só papai ou mamãe: ele falou certo?',()=>{if(!eng)livre=true;pass()})};
 $('pc').onclick=()=>{$('pg').hidden=true;if(talking)idle()};$('pf').onsubmit=e=>{e.preventDefault();if(+$('pr').value===pgate){$('pg').hidden=true;aoAbrir()}else $('pe').textContent='Conta errada.'};$('skip').onclick=()=>run([li,li,li,li,li],false);$('ask').onclick=()=>cur.busy||askSay();
-$('next').onclick=()=>cur.sil?comecaSil(FAM.find(f=>!(S.sil||[]).includes(f))||um(FAM)):cur.wasChal?challenge():meet(nextL());$('grid').onclick=e=>{const b=e.target.closest('button');if(b)meet(+b.dataset.i)};
+$('next').onclick=()=>cur.quiz?quiz(cur.quiz):cur.sil?comecaSil(FAM.find(f=>!(S.sil||[]).includes(f))||um(FAM)):cur.wasChal?challenge():meet(nextL());$('grid').onclick=e=>{const b=e.target.closest('button');if(b)meet(+b.dataset.i)};
 for(const b of all('.home')){b.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 10v10h12V10"/></svg>';b.onclick=()=>show('home')}
 document.querySelector('.home2').onclick=()=>show('home');
-for(const b of all('.say')){b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6M20 6q4 6 0 12"/></svg>';b.onclick=()=>talking?teach():mode==='meet'?say(`${frase(L[li])}!`):cur.busy||askSay()}
+for(const b of all('.say')){b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9q2 3 0 6M20 6q4 6 0 12"/></svg>';b.onclick=()=>mode==='quiz'?Q.busy||say(Q.p):talking?teach():mode==='meet'?say(`${frase(L[li])}!`):cur.busy||askSay()}
 if(syn){syn.onvoiceschanged=pick;pick()}setTimeout(pick,1200);
 navigator.storage?.persist?.().catch(()=>{}); // pede ao navegador para nao apagar o cofrinho
 addEventListener('resize',size);size();show('home');requestAnimationFrame(frame);
