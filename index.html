@@ -87,7 +87,8 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 /* vitoria */
 #win{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 #win h2{font:400 clamp(34px,10vmin,76px)/1 Bungee,sans-serif;margin:0;color:var(--white);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
-#gift{background:var(--white);border:4px solid var(--ink);border-radius:20px;padding:.5em .9em;font-size:clamp(18px,4.6vmin,26px)}
+#gift{background:var(--white);border:4px solid var(--ink);border-radius:20px;padding:.5em .9em;font-size:clamp(16px,4.2vmin,26px);line-height:1.2}
+#gift .mv{color:#1f7a33}
 #win .row{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 /* album */
 #album{background:var(--pink);overflow:auto}
@@ -98,7 +99,8 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 /* missao do dia */
 #mis{display:block;width:100%;max-width:520px;margin-top:12px;background:var(--white);border:4px solid var(--ink);border-radius:16px;padding:6px 12px 9px;text-align:left;font-size:17px}
 #mis div{height:12px;border-radius:6px;background:#e9d9ee;margin-top:4px;overflow:hidden}#mis i{display:block;height:100%;background:var(--pink);border-radius:6px}
-#mis.ok{background:var(--pink);color:#fff}#mis.ok div{display:none}
+#mis #metat{display:block;margin-top:5px}#mis .mt i{background:#35b84b}
+#mis.ok{background:var(--pink);color:#fff}#mis.ok div:not(.mt){display:none}
 #missao{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 #missao h2{font:400 clamp(32px,9.6vmin,76px)/1 Bungee,sans-serif;margin:0;color:var(--white);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill}
 #premio{font:400 clamp(50px,16vmin,120px)/1 Bungee,sans-serif;color:#ffd736;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
@@ -128,6 +130,7 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 #cofre{background:var(--cyan);overflow:auto}#cofre h2{font:400 clamp(24px,7vmin,44px)/1 Bungee,sans-serif;margin:0;flex:1}
 #cofre .in{max-width:560px;margin:5vh auto 0;display:grid;gap:18px;justify-items:center;text-align:center}
 #tot{font:400 clamp(52px,17vmin,120px)/1 Bungee,sans-serif;color:var(--white);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+#alvo{width:100%;background:var(--white);border:4px solid var(--ink);border-radius:20px;padding:10px 14px 14px;font-size:20px}#alvo div{height:18px;border-radius:9px;background:#e9d9ee;margin-top:6px;overflow:hidden}#alvo i{display:block;height:100%;background:#35b84b}
 #cofre p{margin:0;font-size:20px}#cofre form{display:grid;gap:12px;justify-items:center;background:var(--white);border:4px solid var(--ink);border-radius:20px;padding:20px;width:100%}
 #cofre input{font:inherit;font-size:26px;width:130px;height:56px;text-align:center;border:4px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
 #cofre form .b{font-size:20px}#hist{list-style:none;margin:0;padding:0;width:100%}#hist li{display:flex;justify-content:space-between;padding:8px 4px;border-top:3px solid var(--ink)}
@@ -143,7 +146,7 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 
 <section id="home">
   <div class="top"><span></span><button class="rd" id="cfg" aria-label="Ajustar o volume"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM19 8v8M15 12h8"/></svg></button><button class="rd" id="mus" aria-label="Ligar ou desligar a música"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button></div>
-  <button id="mis"><span id="mist"></span><div><i id="misb"></i></div></button>
+  <button id="mis"><span id="mist"></span><div><i id="misb"></i></div><span id="metat"></span><div class="mt"><i id="metab"></i></div></button>
   <h1>Dino<br>Skate<br>ABC</h1>
   <div class="acts"><button class="b go" id="play">Jogar</button><button class="b cy" id="chal">Desafio</button><button class="b" id="alb">Letras</button><button class="b" id="sil">Sílabas</button></div>
 </section>
@@ -192,7 +195,7 @@ h1{font:400 clamp(46px,14.5vmin,120px)/.88 Bungee,Impact,sans-serif;margin:24px 
 </section>
 <section id="cofre" hidden>
   <div class="top"><button class="rd home" aria-label="Início"></button><h2>Meu cofrinho</h2></div>
-  <div class="in"><div id="tot"></div><p id="conta"></p>
+  <div class="in"><div id="tot"></div><p id="conta"></p><div id="alvo"><span></span><div><i></i></div></div>
   <button class="b" id="pagar">Papai ou mamãe pagou</button>
   <form id="fp" hidden><p id="fq"></p><label for="fr">Só papai ou mamãe responde: <span id="fx"></span></label><input id="fr" inputmode="numeric" autocomplete="off"><button class="b go">Confirmar</button><p id="fe" role="status"></p></form>
   <ul id="hist"></ul></div>
@@ -240,8 +243,12 @@ const eS=l=>l[0].length>1,tipo=l=>eS(l)?'sílaba':'letra';
 // jeito de cada figura se mexer
 const MEXE={voa:'Abelha Helicóptero Pipa Fada Nuvem Xodó',sobe:'Foguete',nada:'Navio Tubarão Pato Moto Bicicleta Jiboia Jacaré',pula:'Bola Sapo Macaco Coelho Gato Zebra Dinossauro Futebol Gorila Cavalo Jegue Vaca Rato Bebê',gira:'Dado Ovo Kiwi Tomate Waffle Novelo Neve',ioio:'Ioiô'};
 const mexe=w=>Object.keys(MEXE).find(k=>MEXE[k].split(' ').includes(w))||(w.length%2?'balanca':'cresce');
-const FORCA=['Mandou muito bem, campeão!','Que fera! Continua assim que você vai longe!','Tô orgulhoso de você, parceiro!','Você é muito inteligente! Bora pra próxima!','Show de bola! Tá aprendendo rápido demais!','Isso aí, amigão! Nem o Dino acreditou!','Você arrasou! Toca aqui!','Radical demais! Ninguém segura você!'],BOA=['Isso!','Boa!','Perfeito!','Mandou bem!'];
-const um=a=>a[Math.floor(Math.random()*a.length)];
+const FORCA=['Miguel, tu é diferenciado!','Miguel, tu é inteligente!','Miguel, tu vai ficar super inteligente!','Miguel, tu vai aprender o alfabeto todinho!'],
+  BOA=['Yes! Isso, Miguel! Tu é muito bom!','Isso, Miguel! Tu é fera!','Isso, Miguel! Tu é demais!','Isso, Miguel! Tu é corajoso, forte e capaz!','Isso, Miguel! Não para, tu consegue! Tu é inteligente!','Miguel, tu é bom!','Miguel, tu consegue!'];
+// meta: juntar o dinheiro do jogo que ele quer (valor em centavos). Conta tudo que ele ja ganhou, mesmo o que ja foi pago
+const META={n:'Minecraft',v:1090},MINE=['Miguel, estamos chegando perto do valor para comprar o Minecraft!','Bora aprender! Cada letra te deixa mais perto do Minecraft!','Você aprende, ganha dinheiro e compra as suas coisas!','Continua assim, Miguel! O Minecraft vai ser seu!'],
+  PERTO='Falta pouquinho, Miguel! O Minecraft já está quase na mão!',BATEU='Miguel, tu conseguiu! Já tem o dinheiro do Minecraft! Chama o papai ou a mamãe!';
+let ult='';const um=a=>{let x;do x=a[Math.floor(Math.random()*a.length)];while(a.length>1&&x===ult);return ult=x};
 const SIM={B:'DPR',C:'GO',D:'BO',E:'F',F:'EP',G:'CQ',H:'N',I:'LTJ',J:'I',K:'X',L:'I',M:'NW',N:'MH',O:'QCD',P:'BRF',Q:'OG',R:'PB',S:'Z',T:'I',U:'V',V:'UY',W:'MV',X:'KY',Y:'VX',Z:'S'};
 const GEAR=[[1,'Óculos escuros'],[3,'Capa de herói'],[6,'Rodas de fogo'],[10,'Skate de ouro'],[15,'Foguete nas costas'],[20,'Coroa de rei'],[26,'Rastro de arco-íris']];
 const TR=['Ollie!','Kickflip!','360!','Aéreo!','Radical!','Heelflip!'];
@@ -257,7 +264,7 @@ const has=n=>S.done.length>=n;
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 if(!S.dia&&hoje()==='2026-12-28')S.dia={d:hoje(),l:[...S.done],fim:false}; // o que ele fez hoje antes desta versao conta
 function dia(){if(!S.dia||S.dia.d!==hoje()){S.dia={d:hoje(),l:[],fim:false};save()}return S.dia}
-function barra(){const m=dia(),n=m.l.length;$('mis').className=m.fim?'ok':'';$('mist').textContent=m.fim?'Missão cumprida! Ver o prêmio':`Missão de hoje: ${n} de 26 letras`;$('misb').style.width=n/26*100+'%'}
+function barra(){const m=dia(),n=m.l.length;$('mis').className=m.fim?'ok':'';$('mist').textContent=m.fim?'Missão cumprida! Ver o prêmio':`Missão de hoje: ${n} de 26 letras`;$('misb').style.width=n/26*100+'%';$('metat').textContent=placar();$('metab').style.width=pct()+'%'}
 function missao(){show('missao');const v=saldo();$('premio').textContent=real(v);$('mpg').hidden=!v;
   $('mp').textContent=v?'Você fez o alfabeto todo hoje! Mostra esta tela para o papai ou a mamãe e pede o seu dinheiro!':'Você fez o alfabeto todo hoje e já recebeu o seu dinheiro!';
   fx.win();for(let i=0;i<8;i++)setTimeout(()=>mode==='missao'&&burst(W*(.15+Math.random()*.7),H*.35,30),i*350);
@@ -266,6 +273,12 @@ function missao(){show('missao');const v=saldo();$('premio').textContent=real(v)
 // cofrinho: 2 centavos por acerto; cada aparelho tem o seu contador e o total soma todos
 const CENT=2,real=n=>(n*CENT/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const saldo=()=>Math.max(0,S.hits+S.oth-S.pay.reduce((a,p)=>a+p.n,0));
+const ganho=()=>(S.hits+S.oth)*CENT,grana=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=()=>Math.min(100,ganho()/META.v*100);
+const placar=()=>ganho()>=META.v?`${META.n}: você conseguiu!`:`${META.n}: ${grana(ganho())} de ${grana(META.v)}`;
+// frase da meta no fim de cada rodada: [o que aparece, o que ele fala]
+function meta(){const f=META.v-ganho();if(f<=0){const nova=!S.bateu;S.bateu=true;save();return nova?[BATEU,BATEU]:['','']}
+  return[`Faltam ${grana(f)} para o ${META.n}!`,f<=META.v*.2?PERTO:um(MINE)]}
 const chip=()=>{$('val').textContent=real(saldo());if(mode==='cofre')cofre()};
 let db=null,busy=false,dirty=false,wt=0;
 function sync(){dirty=true;clearTimeout(wt);wt=setTimeout(push,900)}
@@ -283,7 +296,7 @@ function earn(x,y){S.hits++;save();sync();const t=$('cof').getBoundingClientRect
   const end=()=>{e.remove();chip();$('cof').classList.remove('up');void $('cof').offsetWidth;$('cof').classList.add('up');tone(988,now(),.09,.1);tone(1319,now()+.08,.3,.1)};
   setTimeout(end,750);if(!calm)e.animate([{transform:'scale(.4)'},{transform:'translateY(-50px) scale(1.4) rotateY(360deg)',offset:.4},{transform:`translate(${t.left+26-x}px,${t.top+26-y}px) scale(.6)`}],{duration:750,easing:'ease-in',fill:'forwards'})}
 let gate=0;
-function cofre(){const n=saldo(),a=S.hits+S.oth;$('tot').textContent=real(n);$('conta').textContent=`${a} ${a===1?'acerto':'acertos'} até hoje. Cada acerto vale ${CENT} centavos.`;$('pagar').hidden=!n||!$('fp').hidden;
+function cofre(){const n=saldo(),a=S.hits+S.oth;$('tot').textContent=real(n);$('conta').textContent=`${a} ${a===1?'acerto':'acertos'} até hoje. Cada acerto vale ${CENT} centavos.`;$('alvo').firstChild.textContent=placar();$('alvo').querySelector('i').style.width=pct()+'%';$('pagar').hidden=!n||!$('fp').hidden;
   $('hist').innerHTML=[...S.pay].sort((a,b)=>b.at-a.at).map(p=>`<li><span>Pago em ${new Date(p.at).toLocaleDateString('pt-BR')}</span><span>${real(p.n)}</span></li>`).join('')}
 $('cof').onclick=()=>{$('fp').hidden=true;show('cofre');cofre()};
 $('mis').onclick=()=>dia().fim?missao():meet(nextL());$('mh').onclick=()=>show('home');$('mpg').onclick=()=>{$('cof').onclick();$('pagar').onclick()};
@@ -310,7 +323,7 @@ async function prontoVoz(id){await livreMic;if(id!==sayId)return;const troca=nav
   if(ac&&ac.state!=='running')await Promise.race([ac.resume().catch(()=>{}),espera(500)]);if(troca)await espera(180)}
 // gravacoes: voz/mapa.json liga cada frase ao seu arquivo; sem gravacao, fala a voz do aparelho
 let VOZ={},fonte=null;const buf={};
-const mapa=fetch('voz/mapa.json').then(q=>q.ok?q.json():{}).then(m=>{VOZ=m;$('novoz').hidden=true}).catch(()=>{});
+const mapa=fetch('voz/mapa.json?h1').then(q=>q.ok?q.json():{}).then(m=>{VOZ=m;$('novoz').hidden=true}).catch(()=>{});
 const pega=t=>buf[t]||=fetch('voz/'+VOZ[t]).then(q=>{if(!q.ok)throw 0;return q.arrayBuffer()}).then(b=>new Promise((o,e)=>ac.decodeAudioData(b,o,e))).catch(e=>{delete buf[t];throw e});
 async function say(t){const id=++sayId;await mapa;await prontoVoz(id);for(const p of[].concat(t)){if(id!==sayId)return false;
     if(!(VOZ[p]&&ac&&await gravada(p,id))&&id===sayId)await fala1(p,id)}
@@ -461,7 +474,7 @@ function done(k){if(k!==lid||!talking)return;lid++;clearTimeout(tmo);streak++;if
   const n=frase(L[ti]);if(fails>=3)$('dad').hidden=false;fx.no();
   if(streak<3&&eng==='sr'){const h=ouvi?`Ouvi “${ouvi}”. Tenta de novo!`:'Não ouvi. Fala bem alto!';teach([ouvi?'Quase! Fala comigo!':'Não ouvi. Fala bem alto!',`${n}!`]);$('hear').textContent=h}
   else idle(ouvi?`Ouvi “${ouvi}”. Toca e tenta de novo!`:'Não ouvi. Toca e fala bem alto!')}
-function pass(){mute();const id=seq,cb=depois;$('dad').hidden=true;$('pg').hidden=true;mic('wait','Isso!','Mandou bem!');fx.ok();burst(W/2,H*.4,50);say(um(BOA)).then(()=>{if(id!==seq)return;cala();cb()})}
+function pass(){mute();const id=seq,cb=depois;$('dad').hidden=true;$('pg').hidden=true;const bo=um(BOA);mic('wait','Isso!',bo);fx.ok();burst(W/2,H*.4,50);say(bo).then(()=>{if(id!==seq)return;cala();cb()})}
 const cartao=l=>`<b${eS(l)?' class="s"':''}>${l[0]}${eS(l)?'':`<i>${l[0].toLowerCase()}</i>`}</b><div class="fig"><em class="${mexe(l[2])}">${l[3]}</em><span><u>${l[2].slice(0,l[0].length).toUpperCase()}</u>${l[2].slice(l[0].length).toUpperCase()}</span></div>`;
 function anima(b,h){b.className='big';b.innerHTML=h;void b.offsetWidth;b.className='big pop'}
 function meet(i){li=i;prep(i);show('meet');const l=L[i],b=$('big');anima(b,cartao(l));b.setAttribute('aria-label',`${l[0]} de ${l[2]}, ouvir`);fala(i,['Repete comigo!',`${frase(l)}!`],eS(l)?proxSil:trace)}
@@ -505,7 +518,7 @@ function grab(b){if(!cur||cur.busy||b.classList.contains('no'))return;const l=L[
 $('discs').onclick=e=>{const b=e.target.closest('.disc');if(b)grab(b)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase();if(!/^[A-Z]$/.test(k))return;if(mode==='run'){const b=document.querySelector(`.disc[data-l="${k}"]`);if(b)grab(b)}});
 
-function win(){const ch=cur.chal,b=S.done.length,l=L[li],m=dia(),fr=um(FORCA);if(!ch&&eS(l)){fimSil(fr);return}
+function win(){const ch=cur.chal,b=S.done.length,l=L[li],m=dia(),fr=um(S.done.length>=NL?FORCA.slice(0,3):FORCA);if(!ch&&eS(l)){fimSil(fr);return}
   if(!ch&&!m.l.includes(l[0])){m.l.push(l[0]);save()}
   const acabou=!m.fim&&m.l.length>=26;if(acabou)m.fim=true;if(!ch&&!S.done.includes(l[0])){S.done.push(l[0]);save()}
   if(acabou){save();sync();missao();return}
@@ -513,19 +526,18 @@ function win(){const ch=cur.chal,b=S.done.length,l=L[li],m=dia(),fr=um(FORCA);if
   $('wt').textContent=ch?'Você é fera!':`O ${l[0]} é seu!`;
   $('gift').textContent=g?`Dino ganhou: ${g[1]}!`:nx?`Faltam ${nx[0]-a} ${nx[0]-a>1?'letras':'letra'} para ganhar: ${nx[1]}`:'Você sabe o alfabeto inteiro!';
   if(!g&&nx&&nx[0]-a===1)$('gift').textContent=`Falta 1 letra para ganhar: ${nx[1]}`;
-  if(!ch&&!m.fim)$('gift').textContent+=` Missão: ${m.l.length} de 26.`;
-  $('gift').innerHTML='<b></b><br>'+$('gift').innerHTML;$('gift').firstChild.textContent=fr;
+  $('gift').innerHTML='<b></b><br>'+$('gift').innerHTML;$('gift').firstChild.textContent=fr;const mt=meta();if(mt[0])$('gift').insertAdjacentHTML('beforeend','<br><b class="mv"></b>'),$('gift').lastChild.textContent=mt[0];
   $('next').textContent=ch?'De novo!':'Próxima!';cur.wasChal=ch;
   for(let i=0;i<4;i++)setTimeout(()=>mode==='win'&&burst(W*(.2+Math.random()*.6),H*.35,26),i*350);
-  say([fr,...(ch?[]:[`Você ganhou a letra ${l[1]}!`]),...(g?[`E o Dino ganhou: ${g[1]}!`]:[])])}
+  say([fr,...(ch?[]:[`Você ganhou a letra ${l[1]}!`]),...(g?[`E o Dino ganhou: ${g[1]}!`]:[]),...(mt[1]?[mt[1]]:[])])}
 // silabas: abre quando ele ja fez as 26 letras (ou um adulto libera)
 let fila=[],fa='';const abriu=()=>S.done.length>=NL||S.livreSil;
 function silabas(){show('silabas');const k=S.sil||[];$('fams').innerHTML=FAM.map(f=>`<button data-f="${f}" class="${k.includes(f)?'ok':''}"><b>${f}</b>${fam(f).map(i=>L[i][0]).join(' ')}</button>`).join('')}
 function comecaSil(f){fa=f;fila=fam(f);meet(fila.shift())}
 function proxSil(){if(fila.length)meet(fila.shift());else{const t=fam(fa);let o=shuf([...t]);while(o.length<5)o.push(...shuf([...t]));run(o.slice(0,5),false)}}
 function fimSil(fr){S.sil=S.sil||[];if(!S.sil.includes(fa))S.sil.push(fa);save();show('win');fx.win();const n=S.sil.length;
-  $('wt').textContent=`Família do ${fa}!`;$('gift').innerHTML='<b></b><br><span></span>';$('gift').firstChild.textContent=fr;$('gift').lastChild.textContent=n<FAM.length?`Você já sabe ${n} de ${FAM.length} famílias.`:'Você sabe todas as sílabas!';
-  $('next').textContent='Próxima!';cur.wasChal=false;cur.sil=true;for(let i=0;i<4;i++)setTimeout(()=>mode==='win'&&burst(W*(.2+Math.random()*.6),H*.35,26),i*350);say([fr,'Você já sabe essa família de sílabas!'])}
+  $('wt').textContent=`Família do ${fa}!`;const mt=meta();$('gift').innerHTML='<b></b><br><b class="mv"></b><br><span></span>';$('gift').children[2].textContent=mt[0];$('gift').firstChild.textContent=fr;$('gift').lastChild.textContent=n<FAM.length?`Você já sabe ${n} de ${FAM.length} famílias.`:'Você sabe todas as sílabas!';
+  $('next').textContent='Próxima!';cur.wasChal=false;cur.sil=true;for(let i=0;i<4;i++)setTimeout(()=>mode==='win'&&burst(W*(.2+Math.random()*.6),H*.35,26),i*350);say([fr,'Você já sabe essa família de sílabas!',...(mt[1]?[mt[1]]:[])])}
 function challenge(){let p=S.done.map(x=>L.findIndex(l=>l[0]===x));for(const f of S.sil||[])p.push(...fam(f));if(p.length<4)p=[...new Set([...p,0,1,2,3,4])];let o=[];while(o.length<8)o.push(...shuf([...p]));run(o.slice(0,8),true)}
 function album(){show('album');$('grid').innerHTML=L.slice(0,NL).map((l,i)=>`<button data-i="${i}" class="${S.done.includes(l[0])?'ok':''}" aria-label="Letra ${l[0]}">${l[0]}<em>${S.done.includes(l[0])?l[3]:'&nbsp;'}</em></button>`).join('')}
 
@@ -536,8 +548,8 @@ const VN={voz:'Voz do Dino',mus:'Música',efe:'Efeitos'};
 function som(){show('som');pintaVol()}
 function pintaVol(){$('vols').innerHTML=Object.keys(VN).map(k=>{const n=Math.round(vol(k)*10);return`<div class="vol"><span>${VN[k]}</span><button class="rd" data-k="${k}" data-d="-1" aria-label="Diminuir: ${VN[k]}">−</button><div role="img" aria-label="${n} de 10">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><button class="rd" data-k="${k}" data-d="1" aria-label="Aumentar: ${VN[k]}">+</button></div>`}).join('')}
 $('vols').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,n=Math.max(k==='voz'?1:0,Math.min(10,Math.round(vol(k)*10)+ +b.dataset.d));S.vol={...S.vol,[k]:n/10};
-  if(k==='mus'&&n&&!S.music){S.music=true;mus()}save();volumes();pintaVol();document.querySelector(`#vols [data-k="${k}"][data-d="${b.dataset.d}"]`).focus({preventScroll:true});if(k==='voz')say('Oi, parceiro! O som está bom assim?');if(k==='efe')fx.ok()};
-$('cfg').onclick=som;$('testa').onclick=()=>say('Oi, parceiro! O som está bom assim?');
+  if(k==='mus'&&n&&!S.music){S.music=true;mus()}save();volumes();pintaVol();document.querySelector(`#vols [data-k="${k}"][data-d="${b.dataset.d}"]`).focus({preventScroll:true});if(k==='voz')say('Oi, Miguel! O som está bom assim?');if(k==='efe')fx.ok()};
+$('cfg').onclick=som;$('testa').onclick=()=>say('Oi, Miguel! O som está bom assim?');
 $('play').onclick=()=>meet(nextL());$('chal').onclick=challenge;$('alb').onclick=album;$('fams').onclick=e=>{const b=e.target.closest('button');if(b)comecaSil(b.dataset.f)};
 $('sil').onclick=()=>{if(abriu())return silabas();say('Termina o alfabeto para abrir as sílabas!');portao('As sílabas abrem quando ele terminar as 26 letras. Um adulto quer abrir agora?',()=>{S.livreSil=true;save();silabas()})};
 $('big').onclick=()=>talking&&teach();$('mic').onclick=()=>{if($('mic').classList.contains('wait')||!eng)return;if($('mic').classList.contains('on'))return;streak=0;listen(true)};
